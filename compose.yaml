@@ -1,0 +1,25 @@
+name: luma-tv
+services:
+  web:
+    image: luma-tv:${LUMA_TAG:-local}
+    build: .
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "${LUMA_BIND:-127.0.0.1}:${LUMA_PORT:-3443}:3443"
+    environment:
+      LUMA_CANDIDATES: "${LUMA_CANDIDATES:-0}"
+      LUMA_CN_DNS: "${LUMA_CN_DNS:-0}"
+    volumes:
+      - ./private:/run/luma:ro
+      - ./media:/app/media:ro
+      - ./sources.json:/app/sources.json:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

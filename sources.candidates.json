@@ -1,0 +1,22 @@
+[
+  {
+    "name": "厂长资源",
+    "url": "https://api.changzhang.tv/api.php/provide/vod"
+  },
+  {
+    "name": "金鹰资源",
+    "url": "https://jyzyapi.com/provide/vod"
+  },
+  {
+    "name": "量子资源",
+    "url": "https://cj.lzcaiji.com/api.php/provide/vod"
+  },
+  {
+    "name": "非凡资源",
+    "url": "https://api.ffzyapi.com/api.php/provide/vod"
+  },
+  {
+    "name": "暴风资源",
+    "url": "https://bfzyapi.com/api.php/provide/vod"
+  }
+]

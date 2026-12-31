@@ -1,0 +1,4 @@
+services:
+  web:
+    volumes:
+      - ${LUMA_TVBOX_DIR:-/app/tvbox-vod/data}:/run/tvbox:ro

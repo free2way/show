@@ -1,0 +1,16 @@
+.DS_Store
+._*
+node_modules/
+dist/
+media/*
+!media/.gitkeep
+sources.json
+.env*
+private/
+docker/data/
+*.key
+*.pem
+*.p12
+*.crt
+*.log
+compose.override.yaml

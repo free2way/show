@@ -1,0 +1,9 @@
+[
+  {"name":"红牛资源","url":"https://www.hongniuzy2.com/api.php/provide/vod"},
+  {"name":"魔都","url":"https://caiji.moduapi.cc/api.php/provide/vod/"},
+  {"name":"索尼资源","url":"https://suoniapi.com/api.php/provide/vod/","browseOnly":true},
+  {"name":"无尽资源","url":"https://api.wujinapi.me/api.php/provide/vod"},
+  {"name":"iKun资源","url":"https://ikunzyapi.com/api.php/provide/vod"},
+  {"name":"360","url":"https://360zy.com/api.php/provide/vod/"},
+  {"name":"最大资源","url":"https://api.zuidapi.com/api.php/provide/vod"}
+]

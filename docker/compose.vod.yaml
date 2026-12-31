@@ -1,0 +1,36 @@
+name: tvbox-vod
+services:
+  updater:
+    image: node:22.23.4-bookworm-slim
+    pull_policy: never
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"
+    working_dir: /app
+    command: ["node","vod-refresh.mjs"]
+    environment:
+      LUMA_CN_DNS: "1"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    network_mode: bridge
+    cpus: 0.5
+    mem_limit: 160m
+    pids_limit: 64
+    volumes:
+      - ./source-fetch.mjs:/app/source-fetch.mjs:ro
+      - ./tvbox.mjs:/app/tvbox.mjs:ro
+      - ./vod-refresh.mjs:/app/vod-refresh.mjs:ro
+      - ./data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "const s=require('/data/status.json'); if(!s.active?.length || Date.now()-s.updated>86400000) process.exit(1)"]
+      interval: 60s
+      start_period: 180s
+      start_interval: 5s
+      timeout: 4s
+      retries: 2
+    logging:
+      driver: json-file
+      options:
+        max-size: "2m"
+        max-file: "2"

@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!server.mjs
+!sources.candidates.json
+!docker/
+!docker/*.mjs
+!dist/
+!dist/**
+**/.DS_Store
+**/._*
